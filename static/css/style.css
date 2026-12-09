@@ -1,0 +1,18 @@
+/*genreral page styling*/
+body {
+    background-color: #386f86;
+    font-family: Arial,sans-serif;
+    margin :0;
+    padding: 0;
+    color:#b3b8bc;
+}
+
+/*main container styling*/
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color:#355c61;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(69, 27, 27, 0.1);
+}

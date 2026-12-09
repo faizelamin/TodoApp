@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos</title>
+    <link rel ="stylesheet"
+     href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <div class="container">
+    <h1>Todo List</h1>
+    <form action="/add_todo"method="POST">
+        <input type="text" name="title" placeholder="Task Title" required>
+        <textaera name="description" placeholder="Description"></textaera>
+            <button type="submit">Add Task</button>
+            </form>
+            <form action="{{url_for('todos')}}" method="GET">
+                <input type="text"
+                name="search"
+                placeholder="search tasks"
+                value="{{search}}">
+                <button type="submit">Search</button>
+            </form>
+            <form action="{{ url_for('todos')}}" method="GET">
+                <input 
+                type="hidden"
+                name ="search"
+                value="{{search}}"
+                >
+                <select name="status">
+                    <option value ="all"{% if status == 'all' %} selected{% endif %}>All Tasks</option>
+                    <option value = "completed"{% if status == 'completed' %} selected{% endif %}>Completed</option>
+                    <option value = "pending"{% if status == 'pending' %} selected{% endif %}>Pending</option>
+                </select>
+                <select name="sort">
+                    <option value="newest"{% if sort == 'newest' %} selected{% endif %}>Newest First</option>
+                    <option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>Oldest First</option>
+                    <option value="az"{% if sort == 'az' %} selected{% endif %}>A-Z</option>
+                </select>
+                <button type="submit">Filter</button>
+            </form>
+    {% if todos %}
+        {% for todo in todos %}
+        <div>
+            <h2>{{ todo.title }}</h2>
+            {% if todo.description %}
+            <p>{{ todo.description }}</p>
+            {% endif %}
+             <a href="{{url_for('edit_todo',todo_id=todo.id)}}">Edit
+           </a>
+              <form action="{{url_for('delete_todo',todo_id=todo.id)}}"
+              method="POST">
+              <button type="submit">Delete</button>
+            </form>
+
+            <form action="{{url_for ('complete_todo',todo_id=todo.id)}}"
+            method="POST">
+            <input type="checkbox"
+            {%if todo.completed %}checked{% endif%}
+            onchange="this.form.submit()">
+            <label>completed</label>
+        </form>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p> No task available</p>
+        {% endif%}
+    </div>
+</body>
+</html>
